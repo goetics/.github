@@ -13,6 +13,8 @@ ink:
   dark: "#E8E4DA"
 requires_light_dark_variants: true
 contact_sheet_check_sizes_px: [64, 32]
+mark_png_size_px: 1024
+lockup_size_px: [1200, 320]
 favicon_viewbox: "0 0 120 120"
 favicon_ico_sizes_px: [16, 32]
 og_card_size_px: [1200, 630]
@@ -66,8 +68,10 @@ Standard `assets/` bundle produced for a `goetics` repository:
 
 | Artifact | Path | Spec |
 | :--- | :--- | :--- |
-| **Master mark (dark)** | `assets/<slug>-mark-dark.svg` | `512 × 512`, `#E8E4DA` flat ink on transparent ground, `role="img" aria-label="<Name>"`. |
-| **Master mark (light)** | `assets/<slug>-mark-light.svg` | `512 × 512`, `#1A1918` flat ink on transparent ground; passes polarity guard (identical `viewBox`). |
+| **Master mark (dark)** | `assets/<slug>-mark-dark.svg` + `assets/<slug>-mark-dark.png` | `512 × 512` SVG / `1024 × 1024` PNG, `#E8E4DA` flat ink on transparent ground, `role="img" aria-label="<Name>"`. |
+| **Master mark (light)** | `assets/<slug>-mark-light.svg` + `assets/<slug>-mark-light.png` | `512 × 512` SVG (`#1A1918` flat ink on transparent ground; passes polarity guard, identical `viewBox`); `1024 × 1024` PNG flattened onto an opaque light backdrop (`#FFFFFF`) so dark ink remains legible in dark viewers and avatars. |
+| **Horizontal lockup (dark)** | `assets/<slug>-lockup-dark.svg` + `assets/<slug>-lockup-dark.png` | `1200 × 320` (`viewBox="0 0 1200 320"`). `#E8E4DA` bone-ink master mark paired with outlined `<path>` serif wordmark (**zero live `<text>` nodes**) on transparent ground, `role="img" aria-label="<Name>"`. |
+| **Horizontal lockup (light)** | `assets/<slug>-lockup-light.svg` + `assets/<slug>-lockup-light.png` | `1200 × 320` (`viewBox="0 0 1200 320"`). `#1A1918` lampblack master mark paired with outlined `<path>` serif wordmark (**zero live `<text>` nodes**); transparent SVG ground, opaque `#FFFFFF` light-backdrop PNG. |
 | **Adaptive favicon** | `assets/favicon.svg` + `assets/favicon.ico` | Distilled `120 × 120` crop of one defining silhouette (crown, head, or single coil) with bold contours and **zero fine cross-hatching** so strokes stay `>= 1 px` at `16 × 16`. `favicon.svg` switches `#1A1918` / `#E8E4DA` via `@media (prefers-color-scheme: dark)`; `favicon.ico` bundles `16×16` and `32×32` renders of `#E8E4DA` ink on `#0D1117` ground. |
 | **Social / OpenGraph card** | `assets/og-card.svg` + `assets/og-card.png` | `1200 × 630` (`viewBox="0 0 1200 630"`). Dark ground `#0D1117`, `#E8E4DA` bone-ink master mark (`~380 × 380`) on the left, repo slug + 1-line description converted to outlined `<path>` serif geometry (`#E8E4DA` at `100%` / `75%` opacity; zero live `<text>` nodes) on the right, optional `1 px` `#E8E4DA` (`25%` opacity) hairline rule; zero accent colors. Export crisp `1200 × 630` PNG for GitHub social preview. |
 | **README header wiring** | Snippet in `README.md` | Adaptive `<picture>` switching on `prefers-color-scheme: dark`, width `240 px` centered (or `28 px` inline in index tables). Use `alt="<Name>"` when standalone, or `alt=""` when adjacent to a visible heading naming the repo. |
@@ -99,7 +103,8 @@ Existing marks establishing visual weight and tone:
 All items must pass before committing generated assets:
 
 - [ ] **Goetic tone:** Reads like a deadpan 19th-century *Dictionnaire Infernal* plate, not metal album art or vector clipart.
-- [ ] **Single-ink audit (standalone marks):** Strictly 1 flat opaque ink hex (`#E8E4DA` dark / `#1A1918` light) on transparent ground; zero gray halos, zero trapped background rectangles, zero 1–2 px quantization specks, zero accent colors.
+- [ ] **Single-ink audit (standalone marks & lockups):** Strictly 1 flat opaque ink hex (`#E8E4DA` dark / `#1A1918` light) on transparent SVG ground; zero gray halos, zero trapped background rectangles, zero 1–2 px quantization specks, zero accent colors.
+- [ ] **PNG & lockup audit:** Mark PNGs (`1024 × 1024`) and horizontal lockups (`1200 × 320`, SVG + PNG, outlined `<path>` wordmark with zero live `<text>` nodes) exist for both polarities; dark-ink PNG exports (`*-mark-light.png`, `*-lockup-light.png`) are rendered with an opaque `#FFFFFF` light backdrop.
 - [ ] **OG card audit:** `og-card.svg` uses `#0D1117` ground, `#E8E4DA` ink (allowing `0.75` subtitle / `0.25` hairline opacity), zero accent colors, and outlined `<path>` typography (zero live `<text>` nodes).
 - [ ] **Small-size legibility:** Previewed on `#0D1117` and `#FFFFFF` at `64 × 64` and `32 × 32` px; outer silhouette and limb/coil gaps stay legible.
 - [ ] **Favicon distillation:** `favicon.svg` strips fine hatching and reads cleanly at `16 × 16` px.
@@ -109,8 +114,8 @@ All items must pass before committing generated assets:
 
 ## 7. Reusable Brief Template
 
-> Design a `goetics` wood-engraving asset bundle (`assets/<slug>-mark-dark.svg`, `assets/<slug>-mark-light.svg`, distilled `assets/favicon.svg` + `assets/favicon.ico`, and `assets/og-card.svg` + `assets/og-card.png`) for **`[slug]`** following `goetics/.github/BRAND.md`.
+> Design a `goetics` wood-engraving asset bundle (`assets/<slug>-mark-{dark,light}.{svg,png}`, `assets/<slug>-lockup-{dark,light}.{svg,png}`, distilled `assets/favicon.svg` + `assets/favicon.ico`, and `assets/og-card.svg` + `assets/og-card.png`) for **`[slug]`** following `goetics/.github/BRAND.md`.
 > The tool **`[concrete verb + failure mode or data payload]`**.
 > Stage this as a 19th-century Ars Goetia / *Dictionnaire Infernal* wood-engraving showing **`[specific uncanny creature, rider, or physical gag]`** with deadpan charm rather than generic horror.
 > Use strictly monochrome `#E8E4DA` bone ink (dark) / `#1A1918` lampblack ink (light) with directional contour hatching and zero accent colors.
-> Present a 3-logo monochrome contact sheet (`A`, `B`, `C` at master size plus `64 × 64` and `32 × 32` px on `#0D1117` and `#FFFFFF`) first, wait for selection, then refine the winner solo and emit clean `512 × 512` master SVGs, distilled favicon, `1200 × 630` OG card, and the README `<picture>` snippet.
+> Present a 3-logo monochrome contact sheet (`A`, `B`, `C` at master size plus `64 × 64` and `32 × 32` px on `#0D1117` and `#FFFFFF`) first, wait for selection, then refine the winner solo and emit clean `512 × 512` master SVGs, `1024 × 1024` mark PNGs (with opaque `#FFFFFF` light backdrop on dark-ink PNGs), `1200 × 320` horizontal lockups (SVG + PNG), distilled favicon, `1200 × 630` OG card, and the README `<picture>` snippet.
