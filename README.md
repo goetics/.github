@@ -1,3 +1,11 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/goetics-mark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/goetics-mark-light.svg">
+    <img alt="" src="assets/goetics-mark-light.svg" width="240">
+  </picture>
+</p>
+
 # goetics/.github
 
 **Status:** `active`
