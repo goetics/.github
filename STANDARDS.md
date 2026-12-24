@@ -33,4 +33,4 @@ Mature repos may graduate to `lowmagic`; stalled experiments move to `archived`.
 
 ## Visual Identity
 
-[BRAND.md](BRAND.md) is the single source of truth for `goetics` visual identity (Ars Goetia wood-engraving marks, favicons, and social cards). Asset generation is handled externally by the `grimoire` asset skill consuming `BRAND.md`.
+[BRAND.md](BRAND.md) is the single source of truth for `goetics` visual identity (Ars Goetia wood-engraving marks, favicons, and social cards). Asset generation is handled externally by the `goetics/ars` asset skill (`skills/assets/SKILL.md`) consuming `BRAND.md`.

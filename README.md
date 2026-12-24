@@ -8,8 +8,9 @@ Shared standards, brand specification, agent starter template, and organization 
 
 - [profile/README.md](profile/README.md) — Organization manifesto and project index.
 - [STANDARDS.md](STANDARDS.md) — One-page engineering and operational hygiene invariants for `goetics` repos.
-- [BRAND.md](BRAND.md) — Authoritative Ars Goetia wood-engraving visual spec (data only; generation pipeline lives in `grimoire`).
+- [BRAND.md](BRAND.md) — Authoritative Ars Goetia wood-engraving visual spec (data only; generation pipeline lives in `goetics/ars`).
 - [templates/AGENTS.md](templates/AGENTS.md) — Drop-in starter `AGENTS.md` for new `goetics` repos.
+- [templates/LICENSE](templates/LICENSE) — MIT license template for new `goetics` repos.
 - [AGENTS.md](AGENTS.md) — Agent instructions for editing this repository.
 
 ## Verification
