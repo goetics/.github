@@ -24,7 +24,7 @@ readme_mark_width_px: 240
 
 Authoritative visual identity specification for `github.com/goetics`.
 
-> **Separation of Concerns:** This file is **Brand Spec (Data)**—aesthetic grammar, palette, SVG constraints, asset targets, and review criteria. The generation, tracing, and rendering **Engine** lives in `grimoire/skills/assets/SKILL.md`, which consumes this file alongside per-repo caller inputs (`slug`, `display_name`, `description`, and `mechanism`) without org-specific branching.
+> **Separation of Concerns:** This file is **Brand Spec (Data)**—aesthetic grammar, palette, SVG constraints, asset targets, and review criteria. The generation, tracing, and rendering **Engine** lives in `ars/skills/assets/SKILL.md`, which consumes this file alongside per-repo caller inputs (`slug`, `display_name`, `description`, and `mechanism`) without org-specific branching.
 
 ## 1. Identity & Tone
 
