@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/goetics-mark-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/goetics-mark-light.svg">
-    <img alt="" src="assets/goetics-mark-light.svg" width="240">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/goetics-lockup-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/goetics-lockup-light.svg">
+    <img alt="" src="assets/goetics-lockup-light.svg" width="240">
   </picture>
 </p>
 
